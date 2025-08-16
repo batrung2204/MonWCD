@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ContactsManager")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+33003a8d80d41c86622cb50a84fe4b90b96c175c")]
 [assembly: System.Reflection.AssemblyProductAttribute("ContactsManager")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ContactsManager")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

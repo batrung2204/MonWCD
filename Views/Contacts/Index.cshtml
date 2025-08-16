@@ -22,20 +22,20 @@
         </tr>
     </thead>
     <tbody>
-    @foreach (var item in Model)
-    {
-        <tr>
-            <td>@item.ContactName</td>
-            <td>@item.ContactNumber</td>
-            <td>@item.GroupName</td>
-            <td>@(item.HireDate.HasValue ? item.HireDate.Value.ToShortDateString() : "")</td>
-            <td>@(item.Birthday.HasValue ? item.Birthday.Value.ToShortDateString() : "")</td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-    }
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ContactName</td>
+                <td>@item.ContactNumber</td>
+                <td>@item.GroupName</td>
+                <td>@(item.HireDate.HasValue? item.HireDate.Value.ToShortDateString() : "")</td>
+                <td>@(item.Birthday.HasValue? item.Birthday.Value.ToShortDateString() : "")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
     </tbody>
 </table>
