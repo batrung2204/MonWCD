@@ -1,0 +1,41 @@
+@model IEnumerable<ContactsManager.Models.Contact>
+@{
+    ViewData["Title"] = "Contacts";
+}
+<h2>Contact List</h2>
+<p>
+    <a class="btn btn-primary" asp-action="Create">Add New Contact</a>
+</p>
+<form asp-action="Index" method="get">
+    <input type="text" name="searchString" placeholder="Search..." />
+    <input type="submit" value="Search" />
+</form>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Html.ActionLink("Name", "Index", new { sortOrder = ViewBag.NameSortParm })</th>
+            <th>Number</th>
+            <th>Group</th>
+            <th>Hire Date</th>
+            <th>Birthday</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.ContactName</td>
+            <td>@item.ContactNumber</td>
+            <td>@item.GroupName</td>
+            <td>@(item.HireDate.HasValue ? item.HireDate.Value.ToShortDateString() : "")</td>
+            <td>@(item.Birthday.HasValue ? item.Birthday.Value.ToShortDateString() : "")</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
